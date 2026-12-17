@@ -61,15 +61,21 @@ RSpec.describe NormalizeDigits do
       end
     end
 
-    it "converts the digits of every supported language" do
+    it "converts Arabic and Urdu digits" do
       expect(described_class.convert_string("٠١٢٣٤٥٦٧٨٩")).to eq("0123456789")
-      expect(described_class.convert_string("०१२३४५६७८९")).to eq("0123456789")
       expect(described_class.convert_string("۰۱۲۳۴۵۶۷۸۹")).to eq("0123456789")
     end
 
     it "converts digits in mixed text and leaves the rest alone" do
-      expect(described_class.convert_string("رقم ١٢٣ and ४५६")).to eq("رقم 123 and 456")
-      expect(described_class.convert_string("a٠b०c۰d 7")).to eq("a0b0c0d 7")
+      expect(described_class.convert_string("رقم ١٢٣ and ۴۵۶")).to eq("رقم 123 and 456")
+      expect(described_class.convert_string("a٠b۰c 7")).to eq("a0b0c 7")
+    end
+
+    it "leaves Hindi (Devanagari) digits unchanged" do
+      input = "फ़ोन ०१२३४५६७८९"
+
+      expect(described_class.convert_string(input)).to be(input)
+      expect(described_class.convert_string("٣ and ३")).to eq("3 and ३")
     end
 
     it "returns a UTF-8 copy of a string tagged with another encoding" do
@@ -184,7 +190,7 @@ RSpec.describe NormalizeDigits do
     end
 
     it "writes and marks changed only the attributes with foreign digits" do
-      record = saved_record(name: +"Ali", phone: +"٠٥٥ ४ ۷")
+      record = saved_record(name: +"Ali", phone: +"٠٥٥ ۴ ۷")
 
       record.valid?
 
