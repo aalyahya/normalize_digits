@@ -28,11 +28,11 @@ Gem::Specification.new do |spec|
   end
   spec.require_paths = ["lib"]
 
-  spec.add_runtime_dependency "activemodel", ">= 3.0", "< 9.0"
+  spec.add_runtime_dependency "activemodel", ">= 8.0", "< 9.0"
   spec.add_development_dependency "active_attr", "~> 0.17"
   spec.add_development_dependency "rake", "~> 13.0"
   spec.add_development_dependency "rspec", "~> 3.13"
   spec.add_development_dependency "rubocop-rails-omakase", "~> 1.0"
 
-  spec.required_ruby_version = ">= 2.7"
+  spec.required_ruby_version = ">= 3.3"
 end
