@@ -22,6 +22,8 @@ module NormalizeDigits
   HI_DIGITS = "०१२३४५६७८९"
   UR_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
   AVAILABLE_LANGUAGES = [AR_DIGITS, HI_DIGITS, UR_DIGITS].freeze
+  FOREIGN_DIGITS = AVAILABLE_LANGUAGES.join.freeze
+  ENGLISH_DIGITS_FOR_ALL = (EN_DIGITS * AVAILABLE_LANGUAGES.size).freeze
 
   def self.convert(record_or_attribute, options = nil)
     if record_or_attribute.respond_to?(:attributes)
@@ -37,26 +39,21 @@ module NormalizeDigits
     attributes = narrow(record.attributes, options)
 
     attributes.each do |attr, value|
-      if value.is_a?(String) && !attr.include?("password")
-        record[attr] = convert_string(value)
-      end
+      next unless value.is_a?(String) && !attr.include?("password")
+
+      converted = convert_string(value)
+      record[attr] = converted unless converted == value
     end
 
     record
   end
 
+  # Returns a new string with foreign digits replaced by English ones. The
+  # argument is never changed: a string that is not UTF-8 is converted from a
+  # UTF-8-tagged copy of it.
   def self.convert_string(value)
-    AVAILABLE_LANGUAGES.each do |lang|
-      begin
-        value = value.try(:force_encoding, "UTF-8")
-      rescue FrozenError
-        value = value.dup.try(:force_encoding, "UTF-8")
-      end
-
-      value = value.try(:tr, lang, EN_DIGITS)
-    end
-
-    value
+    value = value.dup.force_encoding(Encoding::UTF_8) unless value.encoding == Encoding::UTF_8
+    value.tr(FOREIGN_DIGITS, ENGLISH_DIGITS_FOR_ALL)
   end
 
   # Necessary because Rails has removed the narrowing of attributes using :only
