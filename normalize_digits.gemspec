@@ -21,7 +21,7 @@ Gem::Specification.new do |spec|
     "changelog_uri" => "#{spec.homepage}/blob/main/CHANGELOG.md"
   }
 
-  # Only the library and its documents go in the package: no specs, CI or
+  # Only the library and its documents go in the package: no tests, CI or
   # development files.
   spec.files = Dir.chdir(__dir__) do
     Dir["lib/**/*.rb", "CHANGELOG.md", "LICENSE.txt", "README.md"]
@@ -31,7 +31,7 @@ Gem::Specification.new do |spec|
   spec.add_runtime_dependency "activemodel", ">= 8.0", "< 9.0"
   spec.add_development_dependency "active_attr", "~> 0.17"
   spec.add_development_dependency "rake", "~> 13.0"
-  spec.add_development_dependency "rspec", "~> 3.13"
+  spec.add_development_dependency "minitest", "~> 6.0"
   spec.add_development_dependency "rubocop-rails-omakase", "~> 1.0"
 
   spec.required_ruby_version = ">= 3.3"

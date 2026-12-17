@@ -4,7 +4,7 @@
 /coverage/
 /doc/
 /pkg/
-/spec/reports/
+/test/reports/
 /tmp/
 
 .ruby-version
@@ -15,9 +15,6 @@
 .nvmrc
 
 .idea/
-
-# rspec failure tracking
-.rspec_status
 
 # lockfiles of the activemodel test matrix
 /gemfiles/*.lock

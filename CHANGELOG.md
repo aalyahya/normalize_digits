@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Breaking
+
+- The RSpec matcher `normalize_digits_for` (`normalize_digits/matchers`) is
+  removed. To test a model, assign foreign digits to the attribute, call
+  `valid?` and check that it holds English digits.
+
+### Development
+
+- The test suite moves from RSpec to Minitest.
+
 ## 0.2.0 (2026-12-17)
 
 ### Breaking

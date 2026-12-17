@@ -109,46 +109,28 @@ NormalizeDigits.convert(42)                   # => 42 (not a string: returned as
 The string you pass in is never changed. A string that is not UTF-8 is read
 as UTF-8, and one whose bytes are not valid UTF-8 raises `ArgumentError`.
 
-## Testing your models
-
-The gem ships an RSpec matcher:
-
-```ruby
-require "normalize_digits/matchers"
-
-RSpec.describe User do
-  include NormalizeDigits::Matchers
-
-  it { is_expected.to normalize_digits_for(:phone_number) }
-  it { is_expected.not_to normalize_digits_for(:password) }
-end
-```
-
-The matcher assigns foreign digits to the attribute, runs `valid?` and checks
-the result, so the subject's attribute must already hold a string.
-
 ## Development
 
 ```shell
 bin/setup             # install dependencies
-bundle exec rspec     # run the specs
+bundle exec rake test # run the tests
 bundle exec rubocop   # check the style
 ```
 
-To run the specs against one Rails version, use its gemfile:
+To run the tests against one Rails version, use its gemfile:
 
 ```shell
 BUNDLE_GEMFILE=gemfiles/activemodel-8.0.gemfile bundle install
-BUNDLE_GEMFILE=gemfiles/activemodel-8.0.gemfile bundle exec rspec
+BUNDLE_GEMFILE=gemfiles/activemodel-8.0.gemfile bundle exec rake test
 ```
 
-CI runs the specs on Ruby 3.3, 3.4 and 4.0 with Rails 8.0 and 8.1, and
+CI runs the tests on Ruby 3.3, 3.4 and 4.0 with Rails 8.0 and 8.1, and
 against Rails main.
 
 ## Contributing
 
 Bug reports and pull requests are welcome at
-https://github.com/aalyahya/normalize_digits. Please add a spec for any change
+https://github.com/aalyahya/normalize_digits. Please add a test for any change
 in behaviour and an entry in [CHANGELOG.md](CHANGELOG.md). Everyone taking
 part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
