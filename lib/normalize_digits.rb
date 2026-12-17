@@ -45,7 +45,7 @@ module NormalizeDigits
       next unless value.is_a?(String) && !value.ascii_only? && !attr.include?("password")
 
       converted = convert_string(value)
-      record[attr] = converted unless converted == value
+      write_attribute(record, attr, converted) unless converted == value
     end
 
     record
@@ -65,6 +65,17 @@ module NormalizeDigits
 
     value.tr(FOREIGN_DIGITS, ENGLISH_DIGITS_FOR_ALL)
   end
+
+  # ActiveRecord and ActiveAttr models write through `[]=`; a plain
+  # ActiveModel::Attributes model has only the attribute's setter.
+  def self.write_attribute(record, attr, value)
+    if record.respond_to?(:[]=)
+      record[attr] = value
+    else
+      record.public_send("#{attr}=", value)
+    end
+  end
+  private_class_method :write_attribute
 
   # Necessary because Rails has removed the narrowing of attributes using :only
   # and :except on Base#attributes

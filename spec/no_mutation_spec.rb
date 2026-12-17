@@ -118,9 +118,11 @@ RSpec.describe NormalizeDigits do
     end
   end
 
-  # Records are written through `[]=`, like ActiveRecord and ActiveAttr ones.
+  # ActiveRecord and ActiveAttr models are written through `[]=`; a plain
+  # ActiveModel::Attributes model only through its setters.
   {
-    "a record written through []=" => true
+    "a record written through []=" => true,
+    "a plain ActiveModel::Attributes record" => false
   }.each do |kind, bracket_writer|
   describe "on #{kind}" do
     let(:writer) { bracket_writer ? :[]= : :phone= }
