@@ -53,6 +53,12 @@ RSpec.describe NormalizeDigits do
 
         expect(described_class.convert_string(input)).not_to be(input)
       end
+
+      it "returns the argument itself when a UTF-8 string has no foreign digit" do
+        [ +"0555 Ali", "عبدالله".freeze ].each do |input|
+          expect(described_class.convert_string(input)).to be(input)
+        end
+      end
     end
 
     it "converts the digits of every supported language" do
