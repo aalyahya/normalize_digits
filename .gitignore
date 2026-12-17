@@ -21,3 +21,4 @@
 
 # lockfiles of the activemodel test matrix
 /gemfiles/*.lock
+/*.gem
