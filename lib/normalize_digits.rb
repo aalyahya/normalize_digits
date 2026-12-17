@@ -4,7 +4,7 @@ require "normalize_digits/version"
 require "active_model"
 
 module ActiveModel::Validations::HelperMethods
-  # Convert non-English digits from model fields to English.
+  # Convert Arabic and Urdu digits in the model's string attributes to 0-9.
   def normalize_digits(options = nil)
     NormalizeDigits.validate_options(options) unless options.nil? || options.keys.empty?
 
@@ -19,9 +19,8 @@ module NormalizeDigits
   EN_DIGITS = "0123456789"
 
   AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"
-  HI_DIGITS = "०१२३४५६७८९"
   UR_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
-  AVAILABLE_LANGUAGES = [AR_DIGITS, HI_DIGITS, UR_DIGITS].freeze
+  AVAILABLE_LANGUAGES = [AR_DIGITS, UR_DIGITS].freeze
   FOREIGN_DIGITS = AVAILABLE_LANGUAGES.join.freeze
   ENGLISH_DIGITS_FOR_ALL = (EN_DIGITS * AVAILABLE_LANGUAGES.size).freeze
   FOREIGN_DIGIT = /[#{FOREIGN_DIGITS}]/

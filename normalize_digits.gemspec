@@ -10,8 +10,8 @@ Gem::Specification.new do |spec|
   spec.authors = ["aalyahya"]
   spec.email = ["abdullah@alyahya.cc"]
 
-  spec.summary = "Non-English digits converter for ActiveModel attributes"
-  spec.description = "An ActiveModel extension that automatically converts all non-English digits to English digits " \
+  spec.summary = "Converts Arabic and Urdu digits in ActiveModel attributes to 0-9"
+  spec.description = "An ActiveModel extension that converts Arabic-Indic (٠-٩) and Extended Arabic-Indic (۰-۹) digits to 0-9 " \
       "before validation. https://github.com/aalyahya/normalize_digits"
   spec.homepage = "https://github.com/aalyahya/normalize_digits"
   spec.license = "MIT"

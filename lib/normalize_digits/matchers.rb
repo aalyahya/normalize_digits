@@ -21,9 +21,9 @@ module NormalizeDigits
       def matches?(subject)
         return false unless subject.send(@attribute).is_a?(String)
 
-        subject.send("#{@attribute}=", "०۰٠")
+        subject.send("#{@attribute}=", "۰٠")
         subject.valid?
-        subject.send(@attribute) == "000"
+        subject.send(@attribute) == "00"
       end
 
       # RSpec 3.x
